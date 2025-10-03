@@ -13,8 +13,10 @@
   --color-black-42: #424242;
   --color-black-75: #757575;
   --text-96: 96px;
+  --text-78:78px;
   --text-80: 80px;
   --text-40: 40px;
+  --text-20:20px;
   --text-100: 100px;
 }
 @layer utilities {

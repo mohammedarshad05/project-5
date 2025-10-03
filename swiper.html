@@ -1,61 +1,54 @@
-    <link href="src/output.css" rel="stylesheet" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamburger Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
 
-<section class="max-w-3xl mx-auto my-12 px-4 font-sans">
-  <h2 class="text-center text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md fixed w-full top-0 left-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-16">
+      <!-- Logo -->
+      <a href="#" class="text-2xl font-bold text-blue-600">Logo</a>
 
-  <div class="space-y-4">
-    <!-- FAQ Item -->
-    <div class="border-b">
-      <button class="faq-btn w-full flex justify-between items-center py-3 text-lg font-semibold focus:outline-none">
-        <span>What is CodePen?</span>
-        <span class="icon text-xl transition-transform duration-300">+</span>
+      <!-- Hamburger Button -->
+      <button id="menu-btn" class="flex flex-col justify-between w-8 h-6 md:hidden focus:outline-none">
+        <span class="block h-1 bg-gray-800 rounded transition-all duration-300"></span>
+        <span class="block h-1 bg-gray-800 rounded transition-all duration-300"></span>
+        <span class="block h-1 bg-gray-800 rounded transition-all duration-300"></span>
       </button>
-      <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-        <p class="py-2 text-gray-600">CodePen is an online community for testing and showcasing HTML, CSS, and JavaScript code snippets.</p>
-      </div>
+
+      <!-- Menu -->
+      <ul id="menu" class="hidden absolute top-16 left-0 w-full bg-white shadow-md md:shadow-none md:static md:flex md:space-x-6">
+        <li><a href="#" class="block px-6 py-3 md:py-0 hover:text-blue-600">Home</a></li>
+        <li><a href="#" class="block px-6 py-3 md:py-0 hover:text-blue-600">About</a></li>
+        <li><a href="#" class="block px-6 py-3 md:py-0 hover:text-blue-600">Services</a></li>
+        <li><a href="#" class="block px-6 py-3 md:py-0 hover:text-blue-600">Contact</a></li>
+      </ul>
     </div>
-    <!-- FAQ Item -->
-    <div class="border-b">
-      <button class="faq-btn w-full flex justify-between items-center py-3 text-lg font-semibold focus:outline-none">
-        <span>What is CodePen?</span>
-        <span class="icon text-xl transition-transform duration-300">+</span>
-      </button>
-      <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-        <p class="py-2 text-gray-600">CodePen is an online community for testing and showcasing HTML, CSS, and JavaScript code snippets.</p>
-      </div>
-    </div>
+  </nav>
 
+  <!-- JS for toggle -->
+  <script>
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+    const spans = btn.querySelectorAll("span");
 
-  </div>
-</section>
-
-<script>
-  const faqButtons = document.querySelectorAll(".faq-btn");
-  faqButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const faqItem = btn.parentElement;
-      const answer = faqItem.querySelector(".faq-answer");
-      const icon = faqItem.querySelector(".icon");
+      // Toggle menu
+      menu.classList.toggle("hidden");
 
-      // close others
-      document.querySelectorAll(".faq-answer").forEach((el) => {
-        if (el !== answer) {
-          el.style.maxHeight = null;
-          el.previousElementSibling.querySelector(".icon").textContent = "+";
-          el.previousElementSibling.querySelector(".icon").classList.remove("rotate-180");
-        }
-      });
-
-      // toggle current
-      if (answer.style.maxHeight) {
-        answer.style.maxHeight = null;
-        icon.textContent = "+";
-        icon.classList.remove("rotate-180");
-      } else {
-        answer.style.maxHeight = answer.scrollHeight + "px";
-        icon.textContent = "–";
-        icon.classList.add("rotate-180");
-      }
+      // Animate hamburger to X
+      spans[0].classList.toggle("rotate-45");
+      spans[0].classList.toggle("translate-y-2");
+      spans[1].classList.toggle("opacity-0");
+      spans[2].classList.toggle("-rotate-45");
+      spans[2].classList.toggle("-translate-y-2");
     });
-  });
-</script>
+  </script>
+
+</body>
+</html>
